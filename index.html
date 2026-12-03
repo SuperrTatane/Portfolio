@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- À MODIFIER : ton prénom et ton nom -->
+  <title>Ethan Maudet | Portfolio BTS SIO SLAM</title>
+  <meta name="description" content="Portfolio d'Ethan Maudet, BTS SIO option SLAM.">
+  <!-- Polices Google : Bricolage Grotesque (titres) + Instrument Sans (texte) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Animation d'arrivée : jouée une seule fois par visite -->
+  <script>
+    if (sessionStorage.getItem("introVue")) document.documentElement.classList.add("deja-vu");
+    else history.scrollRestoration = "manual"; // l'animation démarre toujours en haut de page
+  </script>
+</head>
+<body>
+
+  <!-- Écran d'arrivée : ton nom, lettre par lettre (--i = ordre d'apparition) -->
+  <div class="intro" aria-hidden="true"><p class="intro-nom"><span class="l"><i style="--i:0">E</i></span><span class="l"><i style="--i:1">t</i></span><span class="l"><i style="--i:2">h</i></span><span class="l"><i style="--i:3">a</i></span><span class="l"><i style="--i:4">n</i></span><span class="espace"></span><span class="l bleu"><i style="--i:6">M</i></span><span class="l bleu"><i style="--i:7">a</i></span><span class="l bleu"><i style="--i:8">u</i></span><span class="l bleu"><i style="--i:9">d</i></span><span class="l bleu"><i style="--i:10">e</i></span><span class="l bleu"><i style="--i:11">t</i></span></p></div>
+
+  <!-- ===== BARRE DE NAVIGATION ===== -->
+  <header class="header">
+    <nav class="nav container">
+      <a href="#accueil" class="nav-logo">E<span>M</span></a>
+
+      <!-- Bouton menu (visible seulement sur mobile) -->
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links">
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#realisations">Réalisations</a></li>
+        <li><a href="#synthese">Synthèse</a></li>
+        <li><a href="#veille">Veille</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== ACCUEIL ===== -->
+    <section id="accueil" class="hero">
+      <div class="container hero-content">
+        <p class="hero-hello">Bonjour, je suis</p>
+        <!-- À MODIFIER -->
+        <h1>Ethan Maudet</h1>
+        <p class="hero-role">Étudiant en BTS SIO, option SLAM</p>
+        <p class="hero-text">
+          Je me forme au développement d'applications web et logicielles.
+          Ce portfolio présente mon parcours, mes compétences et mes réalisations.
+        </p>
+        <div class="hero-buttons">
+          <a href="#realisations" class="btn btn-primary">Voir mes réalisations</a>
+          <!-- Mets ton CV dans le dossier "assets" sous le nom cv.pdf -->
+          <a href="assets/cv.pdf" class="btn btn-outline" target="_blank">Télécharger mon CV</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== À PROPOS / PARCOURS ===== -->
+    <section id="apropos" class="section">
+      <div class="container">
+        <h2 class="section-title">À propos</h2>
+
+        <div class="about">
+          <!-- Colonne gauche : mon histoire (À MODIFIER si besoin) -->
+          <div class="about-text">
+            <p>Mon chemin vers l'informatique n'était pas tout tracé : j'ai pris le temps de trouver ce qui me plaisait vraiment.</p>
+            <p>Après un bac général, j'ai fait une année de licence en économie-gestion à la fac. J'y ai appris à travailler en autonomie, à m'organiser et à comprendre comment fonctionne une entreprise.</p>
+            <p>C'est en BTS SIO, option SLAM, que j'ai trouvé ma voie. J'y apprends à programmer, à concevoir des bases de données et à mettre des applications en ligne, et je prends plaisir à voir un projet prendre forme du besoin jusqu'au résultat.</p>
+            <p>Aujourd'hui, mon objectif est de travailler dans le développement d'applications. Chaque projet de ce portfolio est une étape vers cet objectif.</p>
+          </div>
+
+          <!-- Colonne droite : petites étiquettes avec icônes -->
+          <aside class="about-infos">
+            <h3>Mes atouts</h3>
+            <!-- À MODIFIER : choisis tes vrais points forts -->
+            <ul class="chips chips-plein">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg>Autonomie</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>Organisation</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Curiosité</li>
+            </ul>
+
+            <h3>En dehors de l'écran</h3>
+            <ul class="chips">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg>Sport</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="3"/><path d="M10 9.5 9 16h6l-1-6.5M7 20h10l-1-4H8z"/></svg>Échecs</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zm0 0v7"/></svg>Cuisine</li>
+            </ul>
+
+            <h3>Pratique</h3>
+            <ul class="chips">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M14 10h4M14 14h4"/></svg>Permis B</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l2-6h14l2 6v4H3z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>Véhicule personnel</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COMPÉTENCES ===== -->
+    <section id="competences" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Compétences</h2>
+
+        <div class="skills-grid">
+          <!-- À MODIFIER : garde seulement ce que tu sais vraiment faire.
+               Logos : https://devicon.dev (remplace le nom dans l'adresse de l'image) -->
+          <div class="skill-card">
+            <h3>Langages</h3>
+            <ul class="outils">
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="">HTML</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="">CSS</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="">PHP</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="">Python</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" alt="">C#</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>SQL</li>
+            </ul>
+          </div>
+          <div class="skill-card">
+            <h3>Outils et environnements</h3>
+            <ul class="outils">
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="">VS Code</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/visualstudio/visualstudio-original.svg" alt="">VS Community</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/phpstorm/phpstorm-original.svg" alt="">PhpStorm</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/datagrip/datagrip-original.svg" alt="">DataGrip</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg>WAMP</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="">Git</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="">GitHub</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="">MySQL</li>
+            </ul>
+          </div>
+          <div class="skill-card">
+            <h3>Systèmes et réseaux</h3>
+            <ul class="outils">
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows11/windows11-original.svg" alt="">Windows</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" alt="">Linux</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="2" stroke="#717074" stroke-width="2.2"/><rect x="5.5" y="5.5" width="13" height="13" rx="2" stroke="#78be20" stroke-width="2.2"/><rect x="9" y="9" width="13" height="13" rx="2" stroke="#0091da" stroke-width="2.2"/></svg>VMware</li>
+              <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="">Docker</li>
+            </ul>
+          </div>
+          <div class="skill-card">
+            <h3>Langues</h3>
+            <ul class="outils">
+              <li><svg class="drapeau" viewBox="0 0 30 20" aria-hidden="true"><rect width="10" height="20" fill="#002395"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ed2939"/></svg>Français (natif)</li>
+              <li><svg class="drapeau" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#012169"/><path d="M0 0l30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0l30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.5"/><path d="M15 0v20M0 10h30" stroke="#fff" stroke-width="6"/><path d="M15 0v20M0 10h30" stroke="#c8102e" stroke-width="3.5"/></svg>Anglais (B2)</li>
+              <li><svg class="drapeau" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/></svg>Espagnol (B1)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== RÉALISATIONS ===== -->
+    <section id="realisations" class="section">
+      <div class="container">
+        <h2 class="section-title">Réalisations professionnelles</h2>
+
+        <!-- Boutons de filtre (gérés dans js/main.js) -->
+        <div class="filters">
+          <button class="filter active" data-filter="tous">Tous</button>
+          <button class="filter" data-filter="formation">En formation</button>
+          <button class="filter" data-filter="stage">En stage</button>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Une carte = une réalisation.
+               data-type="formation" ou data-type="stage" sert au filtre.
+               Pour ajouter un projet : copie une carte + copie le dossier projets/modele/ -->
+
+          <article class="project-card" data-type="formation">
+            <div class="project-img" style="aspect-ratio: 1440 / 795"><img src="assets/projets/agence/couverture.jpg" alt="Page d'accueil du site Jet2Holidays"></div>
+            <div class="project-body">
+              <span class="project-badge">En formation</span>
+              <h3>Jet2Holidays</h3>
+              <p>Site d'agence de voyage : destinations, comptes clients sécurisés et réservation de séjours en ligne.</p>
+              <ul class="tags tags-small"><li>PHP</li><li>PDO</li><li>MySQL</li><li>HTML / CSS</li></ul>
+              <a href="projets/agence/" class="project-link">Voir la fiche →</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-type="formation">
+            <div class="project-img"><img src="assets/projets/quizz/couverture.jpg" alt="Illustration de Quizz Battle : deux joueurs s'affrontent sur une question" style="object-position: center"></div>
+            <div class="project-body">
+              <span class="project-badge">En formation</span>
+              <h3>Quizz Battle</h3>
+              <p>Jeu de quiz à deux joueurs réalisé en binôme, relié à une base MySQL avec statistiques.</p>
+              <ul class="tags tags-small"><li>C#</li><li>WinForms</li><li>MySQL</li></ul>
+              <a href="projets/quizz-battle/" class="project-link">Voir la fiche →</a>
+            </div>
+          </article>
+
+          <article class="project-card" data-type="formation">
+            <div class="project-img"><img src="assets/projets/bataille/couverture.jpg" alt="Illustration de Bataille de créatures : un chat et un canard s'affrontent" style="object-position: center"></div>
+            <div class="project-body">
+              <span class="project-badge">En formation</span>
+              <h3>Bataille de créatures</h3>
+              <p>Combat au tour par tour entre deux créatures, pour pratiquer la programmation objet.</p>
+              <ul class="tags tags-small"><li>C#</li><li>WinForms</li><li>POO</li></ul>
+              <a href="projets/bataille-creatures/" class="project-link">Voir la fiche →</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Affiché seulement s'il y a plus de 2 projets (géré dans js/main.js) -->
+        <div class="voir-tout" hidden>
+          <button class="btn btn-outline" id="voir-tout" aria-expanded="false">Voir tous les projets</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TABLEAU DE SYNTHÈSE ===== -->
+    <section id="synthese" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Tableau de synthèse</h2>
+        <p class="section-intro">
+          Le tableau de synthèse de mes réalisations professionnelles, demandé pour l'épreuve E5.
+        </p>
+        <div class="synthese-box">
+          <!-- Mets ton tableau dans assets/tableau-synthese.pdf -->
+          <a href="assets/tableau-synthese.pdf" class="btn btn-primary" target="_blank">
+            Ouvrir le tableau de synthèse (PDF)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== VEILLE TECHNOLOGIQUE ===== -->
+    <section id="veille" class="section">
+      <div class="container">
+        <h2 class="section-title">Veille technologique</h2>
+
+        <div class="veille">
+          <div class="veille-text">
+            <!-- À MODIFIER : ton sujet de veille -->
+            <h3>Sujet : Titre de ton sujet de veille</h3>
+            <p>
+              Explique ici ton sujet, pourquoi tu l'as choisi et ce que tu as appris.
+            </p>
+            <h4>Ma méthode</h4>
+            <ul class="list">
+              <li>Outils : flux RSS (Feedly), Google Alerts, newsletters…</li>
+              <li>Sources : sites spécialisés, documentation officielle, blogs…</li>
+              <li>Fréquence : chaque semaine</li>
+            </ul>
+          </div>
+
+          <div class="veille-articles">
+            <h4>Derniers articles retenus</h4>
+            <!-- À MODIFIER : ajoute tes articles -->
+            <a href="#" class="article" target="_blank">
+              <span class="article-date">Janv. 2027</span>
+              Titre de l'article – Source
+            </a>
+            <a href="#" class="article" target="_blank">
+              <span class="article-date">Déc. 2026</span>
+              Titre de l'article – Source
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="section section-alt">
+      <div class="container contact">
+        <h2 class="section-title">Contact</h2>
+        <p class="section-intro">N'hésitez pas à me contacter ou à consulter mon code.</p>
+        <a href="mailto:maudet.ethan.pro@gmail.com" class="contact-mail">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+          maudet.ethan.pro@gmail.com
+        </a>
+        <div class="contact-links">
+          <a href="https://github.com/SuperrTatane" class="contact-reseau" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/ethan-maudet/" class="contact-reseau" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="annee"></span> Ethan Maudet · BTS SIO SLAM</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

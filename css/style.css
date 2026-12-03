@@ -1,0 +1,664 @@
+/* =========================================================
+   PORTFOLIO BTS SIO SLAM – Feuille de style
+   Idée : un seul élément fort (l'accueil bleu cobalt façon
+   "plan / schéma"), tout le reste calme et lisible.
+   Les couleurs se modifient dans :root.
+   ========================================================= */
+
+:root {
+  --fond: #f4f2ec;           /* crème un peu plus soutenu (fond de page) */
+  --blanc: #fdfbf6;          /* blanc crème (accueil, cartes) */
+  --encre: #1a1a1a;          /* texte principal */
+  --encre-douce: #5c5a55;    /* texte secondaire */
+  --trait: #e4e1d8;          /* bordures fines */
+  --principal: #2448e8;      /* bleu : couleur principale */
+  --principal-clair: #e3e9ff;/* fonds d'étiquettes */
+  --accent: #2448e8;         /* bleu : bouton principal, disque */
+
+  /* Rayons : grand pour les blocs, moyen pour les cartes, rond pour les étiquettes */
+  --r-bloc: 36px;
+  --r-carte: 20px;
+
+  --header-height: 76px;
+
+  --font-titre: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-texte: "Instrument Sans", system-ui, sans-serif;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+}
+
+body {
+  font-family: var(--font-texte);
+  font-size: 1.0625rem;
+  color: var(--encre);
+  background: var(--fond);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-titre);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+/* Focus clavier bien visible */
+:focus-visible { outline: 3px solid var(--principal); outline-offset: 3px; border-radius: 6px; }
+
+.container {
+  width: min(1120px, 90%);
+  margin: 0 auto;
+}
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
+}
+.btn-primary { background: var(--principal); color: var(--blanc); }
+.btn-primary:hover { background: var(--encre); }
+.btn-outline { border: 1.5px solid var(--encre); }
+.btn-outline:hover { background: var(--encre); color: var(--blanc); }
+
+/* ---------- Navigation ---------- */
+.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: var(--header-height);
+  background: rgba(244, 242, 236, 0.92);
+  z-index: 100;
+}
+.header.scrolled { border-bottom: 1px solid var(--trait); }
+
+.nav {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo : initiales dans une pastille cobalt */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--principal);
+  color: var(--blanc);
+  font-family: var(--font-titre);
+  font-weight: 800;
+}
+
+.nav-links { display: flex; gap: 0.3rem; }
+.nav-links a {
+  display: block;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  font-weight: 500;
+  color: var(--encre-douce);
+}
+.nav-links a:hover { color: var(--encre); }
+.nav-links a.active { background: var(--blanc); color: var(--encre); }
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0.5rem;
+}
+.nav-toggle span { width: 24px; height: 2px; background: var(--encre); border-radius: 2px; }
+
+/* ---------- Accueil : LE bloc fort du site ---------- */
+.hero { padding: calc(var(--header-height) + 0.5rem) 0 2rem; }
+
+/* Grand panneau crème arrondi, trame de points légère */
+.hero-content {
+  position: relative;
+  overflow: hidden;
+  min-height: 78vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(2rem, 6vw, 4.5rem);
+  border-radius: var(--r-bloc);
+  background-color: var(--blanc);
+  background-image: radial-gradient(rgba(26, 26, 26, 0.08) 1.2px, transparent 1.6px);
+  background-size: 24px 24px;
+  border: 1px solid var(--trait);
+  color: var(--encre);
+}
+/* Grand disque corail coupé par le bord du panneau */
+.hero-content::after {
+  content: "";
+  position: absolute;
+  width: clamp(260px, 38vw, 520px);
+  aspect-ratio: 1;
+  top: -18%;
+  right: -10%;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.hero-content > * { position: relative; z-index: 1; }
+
+.hero-hello { font-size: 1.25rem; opacity: 0.85; margin-bottom: 0.4rem; }
+
+/* Le nom en très grand : c'est l'élément mémorable */
+.hero h1 {
+  font-size: clamp(3.8rem, 13vw, 11rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  margin-bottom: 2rem;
+}
+
+.hero-role { font-family: var(--font-titre); font-size: 1.5rem; font-weight: 600; margin-bottom: 0.6rem; }
+.hero-text { max-width: 34em; opacity: 0.85; margin-bottom: 2rem; }
+.hero-buttons { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+
+/* Boutons de l'accueil */
+.hero .btn-primary { background: var(--accent); color: #fff; }
+.hero .btn-primary:hover { background: var(--encre); }
+
+/* ---------- Sections ---------- */
+.section { padding: 5.5rem 0; }
+.section-alt { background: var(--blanc); }
+
+.section-title {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 700;
+  margin-bottom: 2.5rem;
+}
+.section-intro { color: var(--encre-douce); max-width: 36em; margin: -1.5rem 0 2rem; }
+
+h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.6rem; }
+h4 { font-size: 1.05rem; font-weight: 700; margin: 1.6rem 0 0.6rem; }
+
+/* ---------- À propos ---------- */
+.about {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+.about-text p { font-size: 1.15rem; line-height: 1.75; max-width: 34em; margin-bottom: 1.3rem; }
+
+/* Colonne droite : groupes d'étiquettes */
+.about-infos h3 {
+  font-family: var(--font-texte);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--encre-douce);
+  margin: 0 0 0.8rem;
+}
+.about-infos h3:not(:first-child) { margin-top: 2rem; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--trait);
+  border-radius: 999px;
+  background: var(--blanc);
+}
+.chips svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Atouts : étiquettes pleines en bleu clair */
+.chips-plein li {
+  border-color: transparent;
+  background: var(--principal-clair);
+  color: var(--principal);
+  font-weight: 600;
+}
+.about-photo img,
+.photo-placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--r-bloc);
+}
+.photo-placeholder {
+  display: grid;
+  place-items: center;
+  background: var(--principal-clair);
+  color: var(--principal);
+  font-weight: 600;
+}
+
+/* Parcours : une vraie chronologie (ligne + points) */
+.timeline { position: relative; padding-left: 1.8rem; }
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 2px;
+  background: var(--trait);
+}
+.timeline li { position: relative; margin-bottom: 1.4rem; }
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.8rem);
+  top: 0.45rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--fond);
+  border: 2px solid var(--principal);
+}
+.timeline li:first-child::before { background: var(--principal); }  /* étape en cours */
+.timeline-date { display: block; font-size: 0.9rem; font-weight: 600; color: var(--principal); }
+
+/* ---------- Compétences ---------- */
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1fr 1fr;   /* la carte "Outils" est plus large */
+  gap: 1rem;
+}
+@media (max-width: 1000px) { .skills-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px)  { .skills-grid { grid-template-columns: 1fr; } }
+.skill-card {
+  padding: 1.6rem;
+  border-radius: var(--r-carte);
+  background: var(--fond);
+}
+.skill-card h3 { font-size: 1.15rem; margin-bottom: 1rem; }
+
+/* Outils maîtrisés : logo + nom */
+.outils { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.outils li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.85rem 0.45rem 0.6rem;
+  border-radius: 999px;
+  background: var(--blanc);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.outils img,
+.outils svg { width: 20px; height: 20px; flex-shrink: 0; }
+.outils svg {
+  fill: none;
+  stroke: var(--principal);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.outils svg.drapeau { width: 24px; height: 16px; stroke: none; border-radius: 3px; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tags li {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--principal-clair);
+  color: var(--principal);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.tags-small li { font-size: 0.8rem; }
+
+/* ---------- Réalisations ---------- */
+.filters {
+  display: inline-flex;
+  gap: 0.25rem;
+  padding: 0.3rem;
+  margin-bottom: 2rem;
+  border-radius: 999px;
+  background: var(--blanc);
+}
+.filter {
+  padding: 0.5rem 1.1rem;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--encre-douce);
+  cursor: pointer;
+}
+.filter:hover { color: var(--encre); }
+.filter.active { background: var(--encre); color: var(--blanc); }
+
+/* Liste : une réalisation par ligne, image à gauche, texte à droite */
+.projects-grid { display: flex; flex-direction: column; }
+
+.project-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+  padding: 2.2rem 0;
+  border-top: 1px solid var(--bordure, rgba(16, 24, 58, 0.1));
+}
+.project-card:first-of-type { border-top: 0; padding-top: 1rem; }
+.project-card.hidden, .project-card.replie { display: none; }
+.project-card h3 { font-size: 1.9rem; }
+.project-card .project-img { border-radius: var(--r-carte); border: 1px solid var(--bordure, rgba(16, 24, 58, 0.1)); transition: transform 0.25s; }
+.project-card:hover .project-img { transform: translateY(-4px); }
+
+.voir-tout { display: flex; justify-content: center; margin-top: 1.5rem; }
+.voir-tout[hidden] { display: none; }
+
+.project-img {
+  height: 200px;
+  display: grid;
+  place-items: center;
+  background: var(--principal-clair);
+  color: var(--principal);
+  font-weight: 600;
+}
+.project-img { position: relative; overflow: hidden; }
+.project-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+/* Format 16/10 pour voir l'image en entier */
+.project-card .project-img { height: auto; aspect-ratio: 16 / 10; }
+
+.project-body { padding: 0; }
+.project-body p { color: var(--encre-douce); margin-bottom: 1rem; }
+
+.project-badge {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--encre-douce);
+}
+.badge-stage { color: var(--principal); }
+
+.project-link {
+  display: inline-block;
+  margin-top: 1.2rem;
+  font-weight: 700;
+  color: var(--principal);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+/* Toute la carte est cliquable */
+.project-link::after { content: ""; position: absolute; inset: 0; }
+.project-card:hover .project-link { color: var(--encre); }
+
+/* ---------- Synthèse ---------- */
+.synthese-box { padding: 0; }
+
+/* ---------- Veille ---------- */
+.veille {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 4rem;
+}
+.veille-text p { max-width: 34em; }
+.list li { position: relative; padding-left: 1.3rem; margin-bottom: 0.4rem; }
+.list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--principal);
+}
+
+.veille-articles h4 { margin-top: 0; }
+.article {
+  display: block;
+  padding: 1.1rem 1.3rem;
+  margin-bottom: 0.7rem;
+  border-radius: 16px;
+  background: var(--blanc);
+  font-weight: 600;
+}
+.article:hover { background: var(--principal-clair); }
+.article-date { display: block; font-size: 0.85rem; font-weight: 500; color: var(--encre-douce); }
+
+/* ---------- Contact ---------- */
+/* Contact centré en bas de page */
+.contact { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.contact .section-intro { margin-left: auto; margin-right: auto; }
+.contact-mail {
+  display: inline-flex; align-items: center; gap: 0.7rem;
+  margin: 0.5rem 0 1.8rem;
+  font-family: "Bricolage Grotesque", sans-serif; font-weight: 700;
+  font-size: clamp(1.2rem, 3.6vw, 2.2rem); letter-spacing: -0.02em;
+  color: var(--encre); word-break: break-all;
+  border-bottom: 3px solid var(--principal); padding-bottom: 0.2rem;
+  transition: color 0.2s;
+}
+.contact-mail:hover { color: var(--principal); }
+.contact-mail svg { width: 1.1em; height: 1.1em; flex: none; fill: none; stroke: var(--principal); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.contact-links { display: flex; gap: 0.8rem; flex-wrap: wrap; justify-content: center; }
+.contact-reseau {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  padding: 0.8rem 1.4rem; border-radius: 999px;
+  background: var(--blanc); border: 1px solid var(--bordure, rgba(16, 24, 58, 0.12));
+  font-weight: 600; color: var(--encre);
+  transition: transform 0.2s, background 0.2s, color 0.2s;
+}
+.contact-reseau svg { width: 22px; height: 22px; fill: currentColor; }
+.contact-reseau:hover { transform: translateY(-3px); background: var(--principal); color: #fff; border-color: var(--principal); }
+
+/* ---------- Pied de page ---------- */
+.footer {
+  padding: 2rem 5%;
+  color: var(--encre-douce);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* ---------- Page fiche projet ---------- */
+.project-page { padding: calc(var(--header-height) + 2.5rem) 0 5rem; }
+.back-link { display: table; margin-bottom: 2.5rem; font-weight: 600; color: var(--principal); }
+.back-link:hover { text-decoration: underline; }
+.project-page h1 { font-size: clamp(2.8rem, 7vw, 5rem); font-weight: 800; letter-spacing: -0.04em; margin-bottom: 1rem; }
+.project-page > p { font-size: 1.25rem; color: var(--encre-douce); max-width: 32em; }
+
+.project-meta {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin: 2.5rem 0 3rem;
+  padding: 1.6rem 2rem;
+  border-radius: var(--r-carte);
+  background: var(--blanc);
+}
+.project-meta strong { display: block; font-size: 0.85rem; font-weight: 600; color: var(--encre-douce); }
+.project-meta a { color: var(--principal); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+.project-page section {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 2rem;
+  padding: 2rem 0;
+  border-top: 1px solid var(--trait);
+}
+.project-page h2 { font-size: 1.5rem; font-weight: 700; }
+.project-page section p { max-width: 36em; margin-bottom: 0.8rem; }
+
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.gallery .project-img { aspect-ratio: 16 / 10; height: auto; border-radius: var(--r-carte); }
+.gallery figure { margin: 0; }
+.gallery img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-radius: var(--r-carte);
+  border: 1px solid var(--bordure, rgba(0,0,0,0.08));
+  background: var(--blanc);
+}
+.gallery figcaption { margin-top: 0.5rem; font-size: 0.9rem; color: var(--encre-douce); }
+
+.project-cover {
+  display: block;
+  width: 100%;
+  max-height: 560px;
+  object-fit: cover;
+  object-position: top;
+  margin: 1rem 0 1.5rem;
+  border-radius: var(--r-bloc);
+  border: 1px solid var(--bordure, rgba(0,0,0,0.08));
+  box-shadow: 0 20px 50px -25px rgba(20, 40, 90, 0.35);
+}
+.project-page code { font-size: 0.9em; padding: 0.1em 0.35em; border-radius: 6px; background: var(--principal-clair); }
+.project-meta a { color: var(--principal); font-weight: 600; }
+
+/* ---------- Responsive (tablette et mobile) ---------- */
+@media (max-width: 860px) {
+  .nav-toggle { display: flex; }
+
+  .nav-links {
+    position: absolute;
+    top: var(--header-height);
+    left: 5%;
+    right: 5%;
+    flex-direction: column;
+    padding: 0.5rem;
+    border-radius: var(--r-carte);
+    background: var(--blanc);
+    box-shadow: 0 12px 30px rgba(23, 32, 54, 0.12);
+    display: none;
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a { padding: 0.8rem 1rem; }
+
+  .hero-content { min-height: 70vh; border-radius: 26px; }
+  .hero-content::after { width: 170px; top: -70px; right: -60px; }  /* disque plus petit pour ne pas passer sous le nom */
+
+  .about,
+  .veille { grid-template-columns: 1fr; gap: 2.5rem; }
+  .about-photo { max-width: 240px; }
+
+  .project-card { grid-template-columns: 1fr; gap: 1.2rem; }
+  .project-card h3 { font-size: 1.5rem; }
+
+  .project-meta { grid-template-columns: repeat(2, 1fr); }
+  .project-page section { grid-template-columns: 1fr; gap: 0.8rem; }
+}
+
+/* ---------- Animation d'arrivée (≈ 1,6 s, une fois par visite) ----------
+   1. Les lettres du nom surgissent une à une depuis un masque.
+   2. Un trait bleu se trace sous le nom.
+   3. L'écran remonte comme un rideau et découvre la page.
+   4. Le contenu de l'accueil monte en place, élément par élément. */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: var(--blanc);
+  animation: intro-sortie 0.55s cubic-bezier(0.7, 0, 0.3, 1) 1.05s forwards;
+}
+.intro-nom {
+  position: relative;
+  font-family: var(--font-titre);
+  font-size: clamp(2.6rem, 10vw, 7rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  color: var(--encre);
+  white-space: nowrap;
+  padding-bottom: 0.15em;
+}
+/* Chaque lettre est dans un masque (overflow hidden) et monte depuis le bas */
+.intro-nom .l {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.intro-nom .l i {
+  display: inline-block;
+  font-style: normal;
+  transform: translateY(110%);
+  animation: lettre 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation-delay: calc(0.05s + var(--i) * 0.03s);   /* --i = position de la lettre */
+}
+.intro-nom .espace { display: inline-block; width: 0.28em; }
+.intro-nom .bleu i { color: var(--principal); }       /* le nom de famille en bleu */
+
+/* Trait bleu qui se dessine de gauche à droite sous le nom */
+.intro-nom::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0.08em;
+  border-radius: 999px;
+  background: var(--principal);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: trait 0.35s cubic-bezier(0.6, 0, 0.2, 1) 0.6s forwards;
+}
+@keyframes lettre { to { transform: none; } }
+@keyframes trait { to { transform: scaleX(1); } }
+@keyframes intro-sortie {
+  to { transform: translateY(-100%); visibility: hidden; }
+}
+
+/* Contenu de l'accueil qui monte après le rideau */
+.hero-content::after { animation: disque 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 1.35s both; }
+.hero-content > * { animation: monter 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.hero-hello   { animation-delay: 1.4s !important; }
+.hero h1      { animation-delay: 1.47s !important; }
+.hero-role    { animation-delay: 1.54s !important; }
+.hero-text    { animation-delay: 1.58s !important; }
+.hero-buttons { animation-delay: 1.62s !important; }
+@keyframes monter {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes disque {
+  from { transform: scale(0); }
+  to   { transform: none; }
+}
+
+/* Déjà vue pendant cette visite (classe posée dans le <head>) : pas d'animation */
+.deja-vu .intro { display: none; }
+.deja-vu .hero-content::after,
+.deja-vu .hero-content > * { animation: none; }
+
+/* Respecte le réglage "réduire les animations" */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+  .intro { display: none; }
+  .hero-content::after,
+  .hero-content > * { animation: none !important; }
+}

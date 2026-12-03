@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- MODÈLE DE FICHE : copie ce dossier (projets/nom-du-projet/index.html) pour chaque réalisation -->
+  <title>Application de gestion | Ethan Maudet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <nav class="nav container">
+      <a href="../../" class="nav-logo">E<span>M</span></a>
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="../../#apropos">À propos</a></li>
+        <li><a href="../../#competences">Compétences</a></li>
+        <li><a href="../../#realisations">Réalisations</a></li>
+        <li><a href="../../#synthese">Synthèse</a></li>
+        <li><a href="../../#veille">Veille</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="project-page container">
+    <a href="../../#realisations" class="back-link">← Retour aux réalisations</a>
+
+    <!-- À MODIFIER -->
+    <span class="project-badge">En formation</span>
+    <h1>Application de gestion</h1>
+    <p>Résumé du projet en une ou deux phrases.</p>
+
+    <!-- Infos clés du projet -->
+    <div class="project-meta">
+      <div><strong>Cadre</strong>Projet en formation / Stage chez …</div>
+      <div><strong>Durée</strong>4 semaines</div>
+      <div><strong>Équipe</strong>Seul / 3 personnes</div>
+      <div><strong>Code source</strong><a href="https://github.com/ton-pseudo/projet" target="_blank">Voir sur GitHub</a></div>
+    </div>
+
+    <section>
+      <h2>Contexte et besoin</h2>
+      <p>Qui est le client ou l'organisation ? Quel problème fallait-il résoudre ?</p>
+    </section>
+
+    <section>
+      <h2>Ce que j'ai réalisé</h2>
+      <ul class="list">
+        <li>Analyse du besoin et modélisation de la base de données (MCD)</li>
+        <li>Développement des fonctionnalités : …</li>
+        <li>Tests et mise en production</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Technologies utilisées</h2>
+      <ul class="tags"><li>PHP</li><li>MySQL</li><li>HTML/CSS</li><li>Git</li></ul>
+    </section>
+
+    <section>
+      <h2>Compétences mobilisées</h2>
+      <!-- Reprends les compétences du référentiel cochées dans ton tableau de synthèse -->
+      <ul class="list">
+        <li>Gérer le patrimoine informatique</li>
+        <li>Répondre aux incidents et aux demandes d'assistance et d'évolution</li>
+        <li>Développer la présence en ligne de l'organisation</li>
+        <li>Travailler en mode projet</li>
+        <li>Mettre à disposition des utilisateurs un service informatique</li>
+        <li>Organiser son développement professionnel</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Captures d'écran</h2>
+      <!-- Mets tes images dans assets/ puis remplace par :
+           <img src="../../assets/projet1-capture1.png" alt="Description"> -->
+      <div class="gallery">
+        <div class="project-img">Capture 1</div>
+        <div class="project-img">Capture 2</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Bilan</h2>
+      <p>Difficultés rencontrées, solutions trouvées, ce que j'ai appris, améliorations possibles.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="annee"></span> Ethan Maudet · BTS SIO SLAM</p>
+  </footer>
+
+  <script src="../../js/main.js"></script>
+</body>
+</html>

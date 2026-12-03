@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bataille de créatures | Ethan Maudet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <nav class="nav container">
+      <a href="../../" class="nav-logo">E<span>M</span></a>
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="../../#apropos">À propos</a></li>
+        <li><a href="../../#competences">Compétences</a></li>
+        <li><a href="../../#realisations">Réalisations</a></li>
+        <li><a href="../../#synthese">Synthèse</a></li>
+        <li><a href="../../#veille">Veille</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="project-page container">
+    <a href="../../#realisations" class="back-link">Retour aux réalisations</a>
+
+    <span class="project-badge">En formation</span>
+    <h1>Bataille de créatures</h1>
+    <p>Petit jeu de combat au tour par tour entre deux créatures, codé en C# avec une interface graphique.</p>
+
+    <div class="project-meta">
+      <div><strong>Cadre</strong>Projet de formation</div>
+      <div><strong>Période</strong>Février 2026</div>
+      <div><strong>Équipe</strong>Projet individuel</div>
+      <div><strong>Code source</strong><a href="https://github.com/SuperrTatane/Solution_Bataille_Creatures" target="_blank">Voir sur GitHub</a></div>
+    </div>
+
+    <img class="project-cover" src="../../assets/projets/bataille/couverture.jpg" alt="Illustration de Bataille de créatures : un chat et un canard s'affrontent">
+
+    <section>
+      <h2>Contexte et besoin</h2>
+      <div>
+        <p>Mettre en pratique la programmation orientée objet en C# : créer des classes métier, les tester, puis les utiliser depuis une interface graphique.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Ce que j'ai réalisé</h2>
+      <ul class="list">
+        <li>La classe <code>Creature</code> : nom, points de vie et attaque, avec les méthodes pour subir une attaque et savoir si la créature est encore en vie.</li>
+        <li>La classe <code>Combat</code>, qui fait s'affronter deux créatures et compte les tours.</li>
+        <li>La fenêtre du jeu : les deux créatures face à face, un bouton « Attaquer » pour chaque joueur et un bouton pour quitter.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Architecture</h2>
+      <ul class="list">
+        <li>Une solution en deux projets : une bibliothèque de classes pour la logique du jeu et une application WinForms pour l'affichage.</li>
+        <li>Les attributs des classes sont privés et accessibles par des méthodes (encapsulation).</li>
+        <li>Les images du jeu sont intégrées comme ressources de l'application.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Technologies utilisées</h2>
+      <ul class="tags"><li>C#</li><li>.NET 10</li><li>WinForms</li><li>Programmation objet</li><li>Visual Studio</li><li>Git</li></ul>
+    </section>
+
+    <section>
+      <h2>Compétences mobilisées</h2>
+      <!-- À VÉRIFIER avec ton tableau de synthèse -->
+      <ul class="list">
+        <li>Organiser son développement professionnel</li>
+        <li>Travailler en mode projet</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Captures d'écran</h2>
+      <div class="gallery">
+        <figure><img src="../../assets/projets/bataille/fenetre.jpg" alt="Fenêtre du jeu avec un chat et un canard face à face" loading="lazy"><figcaption>Fenêtre du jeu</figcaption></figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Bilan</h2>
+      <!-- À COMPLÉTER avec ton ressenti -->
+      <div>
+        <p>Ce projet m'a fait comprendre l'intérêt de séparer la logique du jeu de l'interface : les mêmes classes pourraient servir dans une autre application.</p>
+        <p>Pistes d'amélioration : relier les boutons « Attaquer » au combat et afficher les points de vie de chaque créature pendant la partie.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="annee"></span> Ethan Maudet · BTS SIO SLAM</p>
+  </footer>
+
+  <script src="../../js/main.js"></script>
+</body>
+</html>

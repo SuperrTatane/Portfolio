@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quizz Battle | Ethan Maudet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <nav class="nav container">
+      <a href="../../" class="nav-logo">E<span>M</span></a>
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="../../#apropos">À propos</a></li>
+        <li><a href="../../#competences">Compétences</a></li>
+        <li><a href="../../#realisations">Réalisations</a></li>
+        <li><a href="../../#synthese">Synthèse</a></li>
+        <li><a href="../../#veille">Veille</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="project-page container">
+    <a href="../../#realisations" class="back-link">Retour aux réalisations</a>
+
+    <span class="project-badge">En formation</span>
+    <h1>Quizz Battle</h1>
+    <p>Jeu de quiz pour deux joueurs sur ordinateur : on choisit un thème et une difficulté, puis chacun répond à tour de rôle pour marquer le plus de points.</p>
+
+    <div class="project-meta">
+      <div><strong>Cadre</strong>Projet de formation</div>
+      <div><strong>Période</strong>Mars à mai 2026</div>
+      <div><strong>Équipe</strong>En binôme</div>
+      <div><strong>Code source</strong><a href="https://github.com/SuperrTatane/quizz_battle" target="_blank">Voir sur GitHub</a></div>
+    </div>
+
+    <img class="project-cover" src="../../assets/projets/quizz/couverture.jpg" alt="Illustration de Quizz Battle : deux joueurs s'affrontent sur une question">
+
+    <section>
+      <h2>Contexte et besoin</h2>
+      <div>
+        <p>Réaliser en binôme une application de bureau complète en C#, reliée à une base de données, en s'organisant comme une petite équipe de développement.</p>
+        <p>Nous avons choisi un jeu de quiz en face à face, avec des statistiques de victoires et de défaites pour chaque joueur.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Déroulement d'une partie</h2>
+      <ul class="list">
+        <li>Les deux joueurs saisissent leur pseudo. Un pseudo inconnu crée automatiquement le joueur en base, et deux pseudos identiques sont refusés.</li>
+        <li>Sur l'accueil, on voit les statistiques des joueurs, puis on choisit un thème et une difficulté (facile, moyen ou difficile).</li>
+        <li>Chaque joueur répond à 5 questions tirées au hasard, avec 4 réponses possibles. Une bonne réponse rapporte un point.</li>
+        <li>À la fin, le vainqueur est affiché, la partie est enregistrée et les statistiques sont mises à jour. On peut rejouer avec les mêmes joueurs.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Ce que j'ai réalisé</h2>
+      <!-- À VÉRIFIER : précise ta part du travail par rapport à ton binôme -->
+      <ul class="list">
+        <li>La maquette des écrans avant le développement.</li>
+        <li>Les fenêtres de l'application et l'enchaînement entre elles : connexion, accueil, questions, fin de partie.</li>
+        <li>Une partie des classes d'accès aux données et de la logique de score.</li>
+        <li>Le travail à deux sur GitHub, avec des branches et des pull requests.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Architecture</h2>
+      <ul class="list">
+        <li>Une solution en deux projets : l'interface WinForms et une bibliothèque <code>lib_QuizzBattle</code> qui contient les classes métier (joueur, partie, question, réponse, thème).</li>
+        <li>Une classe CRUD par table pour lire et écrire dans la base MySQL : l'interface ne contient pas de SQL.</li>
+        <li>La chaîne de connexion est lue dans le fichier de configuration de l'application.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Technologies utilisées</h2>
+      <ul class="tags"><li>C#</li><li>.NET 10</li><li>WinForms</li><li>MySQL</li><li>MySql.Data</li><li>Visual Studio</li><li>Git / GitHub</li></ul>
+    </section>
+
+    <section>
+      <h2>Compétences mobilisées</h2>
+      <!-- À VÉRIFIER avec ton tableau de synthèse -->
+      <ul class="list">
+        <li>Travailler en mode projet</li>
+        <li>Mettre à disposition des utilisateurs un service informatique</li>
+        <li>Gérer le patrimoine informatique</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Captures d'écran</h2>
+      <div class="gallery">
+        <figure><img src="../../assets/projets/quizz/connexion.jpg" alt="Écran de connexion avec les pseudos des deux joueurs" loading="lazy"><figcaption>Écran de connexion</figcaption></figure>
+        <figure><img src="../../assets/projets/quizz/maquette.jpg" alt="Maquette des écrans du jeu" loading="lazy"><figcaption>Maquette des écrans</figcaption></figure>
+        <!-- Ajoute ici les captures de l'accueil, des questions et de la fin de partie
+             (elles demandent la base MySQL lancée) -->
+      </div>
+    </section>
+
+    <section>
+      <h2>Bilan</h2>
+      <!-- À COMPLÉTER avec ton ressenti -->
+      <div>
+        <p>Ce projet m'a appris à séparer l'interface de l'accès aux données, et à travailler à deux sur le même code avec Git.</p>
+        <p>Pistes d'amélioration : utiliser l'identifiant du thème plutôt que sa position dans la liste, et ajouter un écran d'administration pour gérer les questions.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="annee"></span> Ethan Maudet · BTS SIO SLAM</p>
+  </footer>
+
+  <script src="../../js/main.js"></script>
+</body>
+</html>

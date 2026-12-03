@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jet2Holidays, site d'agence de voyage | Ethan Maudet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <nav class="nav container">
+      <a href="../../" class="nav-logo">E<span>M</span></a>
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="../../#apropos">À propos</a></li>
+        <li><a href="../../#competences">Compétences</a></li>
+        <li><a href="../../#realisations">Réalisations</a></li>
+        <li><a href="../../#synthese">Synthèse</a></li>
+        <li><a href="../../#veille">Veille</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="project-page container">
+    <a href="../../#realisations" class="back-link">Retour aux réalisations</a>
+
+    <span class="project-badge">En formation</span>
+    <h1>Jet2Holidays</h1>
+    <p>Site web d'une agence de voyage : présentation des destinations, comptes clients et réservation de séjours en ligne.</p>
+
+    <div class="project-meta">
+      <div><strong>Cadre</strong>Projet de formation</div>
+      <div><strong>Période</strong>Mars 2026</div>
+      <div><strong>Équipe</strong>Projet individuel</div>
+      <div><strong>Code source</strong><a href="https://github.com/SuperrTatane/Agence" target="_blank">Voir sur GitHub</a></div>
+    </div>
+
+    <img class="project-cover" src="../../assets/projets/agence/couverture.jpg" alt="Page d'accueil du site Jet2Holidays avec les destinations New York, Paris et Tokyo">
+
+    <section>
+      <h2>Contexte et besoin</h2>
+      <div>
+        <p>Une agence de voyage veut un site pour présenter ses destinations et permettre à ses clients de réserver un séjour sans passer par l'agence.</p>
+        <p>Le site doit aussi gérer des comptes clients, pour que chacun retrouve ses réservations.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Ce que j'ai réalisé</h2>
+      <ul class="list">
+        <li>Les pages vitrines : accueil, liste des destinations, une page par ville (Paris, New York, Tokyo) et un formulaire de contact.</li>
+        <li>L'inscription et la connexion des clients, avec une session pour rester connecté.</li>
+        <li>Le formulaire de réservation : destination, dates d'arrivée et de départ avec un calendrier, nombre de personnes.</li>
+        <li>L'espace « Mon compte », qui liste les réservations du client connecté.</li>
+        <li>La base de données MySQL : utilisateurs, voyages et réservations.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Points techniques</h2>
+      <ul class="list">
+        <li>Mots de passe hachés avec <code>password_hash</code> et vérifiés avec <code>password_verify</code> : ils ne sont jamais stockés en clair.</li>
+        <li>Requêtes préparées PDO avec paramètres nommés, pour se protéger des injections SQL.</li>
+        <li>En-tête et pied de page communs inclus sur chaque page (<code>header.php</code>, <code>footer.php</code>).</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Technologies utilisées</h2>
+      <ul class="tags"><li>PHP</li><li>PDO</li><li>MySQL</li><li>HTML</li><li>CSS</li><li>flatpickr</li><li>PhpStorm</li><li>Git</li></ul>
+    </section>
+
+    <section>
+      <h2>Compétences mobilisées</h2>
+      <!-- À VÉRIFIER avec ton tableau de synthèse -->
+      <ul class="list">
+        <li>Développer la présence en ligne de l'organisation</li>
+        <li>Mettre à disposition des utilisateurs un service informatique</li>
+        <li>Travailler en mode projet</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Captures d'écran</h2>
+      <div class="gallery">
+        <figure><img src="../../assets/projets/agence/destinations.jpg" alt="Page des destinations" loading="lazy"><figcaption>Nos destinations</figcaption></figure>
+        <figure><img src="../../assets/projets/agence/paris.jpg" alt="Page de la destination Paris" loading="lazy"><figcaption>Page d'une destination</figcaption></figure>
+        <figure><img src="../../assets/projets/agence/reservation.jpg" alt="Formulaire de réservation" loading="lazy"><figcaption>Réservation d'un séjour</figcaption></figure>
+        <figure><img src="../../assets/projets/agence/login.jpg" alt="Page de connexion" loading="lazy"><figcaption>Connexion</figcaption></figure>
+        <figure><img src="../../assets/projets/agence/register.jpg" alt="Page d'inscription" loading="lazy"><figcaption>Inscription</figcaption></figure>
+        <figure><img src="../../assets/projets/agence/contact.jpg" alt="Page de contact" loading="lazy"><figcaption>Contact</figcaption></figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Bilan</h2>
+      <!-- À COMPLÉTER avec ton ressenti -->
+      <div>
+        <p>Ce projet m'a fait construire un site dynamique complet, de la base de données jusqu'à l'interface, et appliquer les bonnes pratiques de sécurité sur les mots de passe et les requêtes.</p>
+        <p>Pistes d'amélioration : enregistrer les réservations en base depuis le formulaire, et ajouter un espace administrateur pour gérer les voyages.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="annee"></span> Ethan Maudet · BTS SIO SLAM</p>
+  </footer>
+
+  <script src="../../js/main.js"></script>
+</body>
+</html>
