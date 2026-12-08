@@ -434,6 +434,174 @@ h4 { font-size: 1.05rem; font-weight: 700; margin: 1.6rem 0 0.6rem; }
 /* ---------- Synthèse ---------- */
 .synthese-box { padding: 0; }
 
+/* Tableau de synthèse : même forme que le fichier Excel (blocs en haut, compétences
+   en colonnes, une ligne par réalisation), une couleur par bloc */
+.synthese-scroll {
+  --b1: #e8a400; --b1-fond: #fff4d6;   /* patrimoine */
+  --b2: #3f9a4b; --b2-fond: #e3f3e5;   /* incidents et demandes */
+  --b3: #3d7fd9; --b3-fond: #e2edfb;   /* présence en ligne */
+  --b4: #5c5a55; --b4-fond: #ebe9e3;   /* mode projet */
+  --b5: #e0703a; --b5-fond: #fde8dd;   /* mise à disposition */
+  --b6: #1a1a1a; --b6-fond: #e4e1d8;   /* développement pro */
+  overflow-x: auto;
+  background: var(--blanc);
+  border: 1px solid var(--trait);
+  border-radius: var(--r-carte);
+  box-shadow: 0 10px 30px rgba(26, 26, 26, 0.05);
+}
+.synthese {
+  width: 100%;
+  min-width: 1000px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.92rem;
+}
+.synthese th, .synthese td { border-bottom: 1px solid var(--trait); }
+
+/* Colonne des réalisations, figée pendant le défilement horizontal */
+.synthese tbody th[scope="row"], .synthese-coin {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--blanc);
+  text-align: left;
+  min-width: 200px;
+  max-width: 240px;
+  padding: 0.75rem 1rem 0.75rem 1.25rem;
+  border-right: 1px solid var(--trait);
+  font-family: var(--font-texte);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.synthese tbody th[scope="row"] a { color: var(--principal); text-decoration: underline; text-underline-offset: 3px; }
+.synthese tbody th[scope="row"] a:hover { color: var(--encre); }
+.synthese tbody th small { display: block; font-weight: 400; font-size: 0.8rem; color: var(--encre-douce); margin-top: 0.15rem; }
+
+.synthese-coin, .synthese-periode {
+  vertical-align: bottom;
+  font-family: var(--font-titre);
+  font-size: 0.95rem;
+  color: var(--encre);
+}
+.synthese-periode, .synthese-date {
+  text-align: center;
+  white-space: nowrap;
+  padding: 0.5rem 0.75rem;
+  border-right: 1px solid var(--trait);
+}
+.synthese-date { font-size: 0.8rem; color: var(--encre-douce); font-variant-numeric: tabular-nums; }
+
+/* Ligne des blocs : étiquette colorée par bloc */
+.synthese-blocs th[scope="colgroup"] { padding: 0.9rem 0.35rem 0.5rem; vertical-align: bottom; border-bottom: 0; }
+.synthese-blocs th[scope="colgroup"] span {
+  display: block;
+  padding: 0.4rem 0.5rem;
+  border-radius: 10px;
+  font-family: var(--font-titre);
+  font-size: 0.74rem;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+/* Ligne des compétences : texte vertical, comme dans le fichier */
+.synthese-comps th { height: 230px; padding: 0.6rem 0 0.7rem; vertical-align: bottom; font-weight: 500; }
+.synthese-comps th span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  display: inline-block;
+  max-height: 210px;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  text-align: left;
+  color: var(--encre);
+}
+/* Quadrillage : chaque case a ses bordures, comme dans le fichier Excel */
+.synthese { --quadrillage: #ddd9ce; --ligne-forte: 2.5px solid var(--encre); }
+.synthese th, .synthese td { border-bottom: 1px solid var(--quadrillage); border-right: 1px solid var(--quadrillage); }
+.synthese tr > :last-child { border-right: 0; }
+.synthese-blocs th[scope="colgroup"] { border-bottom: 1px solid var(--quadrillage); }
+
+/* Grandes lignes en gras : sous l'en-tête, après la période, entre deux blocs, au-dessus de chaque partie */
+.synthese-comps th { border-bottom: var(--ligne-forte); box-shadow: inset 0 -4px 0 currentColor; }
+.synthese-coin, .synthese-periode { border-bottom: var(--ligne-forte); }
+.synthese tbody th[scope="row"], .synthese-coin { border-right: var(--ligne-forte); }
+.synthese-periode, .synthese-date { border-right: var(--ligne-forte); }
+.synthese-blocs th[scope="colgroup"]:not(:last-child),
+.synthese-comps th:is(:nth-child(5), :nth-child(8), :nth-child(11), :nth-child(14), :nth-child(17)),
+.synthese tbody td:is(:nth-child(7), :nth-child(10), :nth-child(13), :nth-child(16), :nth-child(19)) {
+  border-right: var(--ligne-forte);
+}
+.synthese-section th { border-top: var(--ligne-forte); border-bottom: var(--ligne-forte); border-right: 0; }
+.synthese tbody tr:first-child th { border-top: 0; }
+
+/* Couleurs par bloc */
+.b1 { color: var(--b1); } .synthese-blocs .b1 span { background: var(--b1-fond); }
+.b2 { color: var(--b2); } .synthese-blocs .b2 span { background: var(--b2-fond); }
+.b3 { color: var(--b3); } .synthese-blocs .b3 span { background: var(--b3-fond); }
+.b4 { color: var(--b4); } .synthese-blocs .b4 span { background: var(--b4-fond); }
+.b5 { color: var(--b5); } .synthese-blocs .b5 span { background: var(--b5-fond); }
+.b6 { color: var(--b6); } .synthese-blocs .b6 span { background: var(--b6-fond); }
+.synthese-blocs .b6 span { color: var(--encre); }
+
+/* Cases et coches */
+.synthese td { text-align: center; padding: 0; height: 52px; min-width: 36px; transition: background 0.15s; }
+.synthese td.ok svg {
+  width: 26px;
+  height: 26px;
+  padding: 4px;
+  border-radius: 50%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: middle;
+  transition: transform 0.2s;
+}
+.synthese td.ok.b1 svg { background: var(--b1-fond); }
+.synthese td.ok.b2 svg { background: var(--b2-fond); }
+.synthese td.ok.b3 svg { background: var(--b3-fond); }
+.synthese td.ok.b4 svg { background: var(--b4-fond); }
+.synthese td.ok.b5 svg { background: var(--b5-fond); }
+.synthese td.ok.b6 svg { background: var(--b6-fond); }
+.synthese td.ok:hover svg { transform: scale(1.25); }
+
+/* Ligne survolée mise en avant */
+.synthese tbody tr:not(.synthese-section):hover td,
+.synthese tbody tr:not(.synthese-section):hover th[scope="row"] { background: var(--fond); }
+
+/* Titres de parties (formation / stage 1re année / stage 2e année) */
+.synthese-section th {
+  text-align: left;
+  padding: 0.65rem 1.25rem;
+  background: var(--fond);
+  font-family: var(--font-titre);
+  font-size: 0.9rem;
+  letter-spacing: 0.01em;
+  color: var(--encre);
+}
+.synthese-section th span { position: sticky; left: 1.25rem; }
+@media (max-width: 640px) {
+  .synthese tbody th[scope="row"], .synthese-coin { min-width: 140px; padding-left: 0.9rem; font-size: 0.85rem; }
+}
+.synthese-vide th[scope="row"] { font-weight: 400; font-style: italic; color: var(--encre-douce); }
+.synthese tbody tr:last-child > * { border-bottom: 0; }
+
+/* Légende */
+.synthese-legende { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 1.25rem; font-size: 0.85rem; color: var(--encre-douce); }
+.synthese-legende li { display: flex; align-items: center; gap: 0.45rem; }
+.synthese-legende .puce { width: 12px; height: 12px; border-radius: 50%; background: currentColor; }
+.synthese-legende li { color: var(--encre-douce); }
+.synthese-legende .b1 .puce { background: var(--b1); }
+.synthese-legende .b2 .puce { background: var(--b2); }
+.synthese-legende .b3 .puce { background: var(--b3); }
+.synthese-legende .b4 .puce { background: var(--b4); }
+.synthese-legende .b5 .puce { background: var(--b5); }
+.synthese-legende .b6 .puce { background: var(--b6); }
+
+/* Texte lu par les lecteurs d'écran seulement */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
 /* ---------- Veille ---------- */
 .veille {
   display: grid;

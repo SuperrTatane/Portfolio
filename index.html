@@ -221,14 +221,113 @@
       <div class="container">
         <h2 class="section-title">Tableau de synthèse</h2>
         <p class="section-intro">
-          Le tableau de synthèse de mes réalisations professionnelles, demandé pour l'épreuve E5.
+          Les compétences du BTS SIO validées par chacune de mes réalisations (épreuve E5). Survolez une coche pour lire la compétence.
         </p>
-        <div class="synthese-box">
-          <!-- Mets ton tableau dans assets/tableau-synthese.pdf -->
-          <a href="assets/tableau-synthese.pdf" class="btn btn-primary" target="_blank">
-            Ouvrir le tableau de synthèse (PDF)
-          </a>
+        <!-- Tableau de synthèse : une ligne = une réalisation, une coche = une compétence validée.
+             Pour cocher : ajoute <td class="ok bX" title="…">…</td> dans la bonne colonne (voir les lignes existantes). -->
+        <div class="synthese-scroll" tabindex="0" role="region" aria-label="Tableau de synthèse (défilement horizontal)">
+          <table class="synthese">
+            <thead>
+              <tr class="synthese-blocs">
+                <th rowspan="2" class="synthese-coin">Réalisations professionnelles</th>
+                <th rowspan="2" class="synthese-periode">Période</th>
+                <th colspan="5" class="b1" scope="colgroup"><span>Gérer le patrimoine informatique</span></th>
+                <th colspan="3" class="b2" scope="colgroup"><span>Répondre aux incidents et aux demandes d&#039;assistance et d&#039;évolution</span></th>
+                <th colspan="3" class="b3" scope="colgroup"><span>Développer la présence en ligne de l&#039;organisation</span></th>
+                <th colspan="3" class="b4" scope="colgroup"><span>Travailler en mode projet</span></th>
+                <th colspan="3" class="b5" scope="colgroup"><span>Mettre à disposition des utilisateurs un service informatique</span></th>
+                <th colspan="4" class="b6" scope="colgroup"><span>Organiser son développement professionnel</span></th>
+              </tr>
+              <tr class="synthese-comps">
+                <th class="b1" scope="col" title="Recenser et identifier les ressources numériques"><span>Recenser et identifier les ressources numériques</span></th>
+                <th class="b1" scope="col" title="Exploiter des référentiels, normes et standards adoptés par le prestataire informatique"><span>Exploiter des référentiels, normes et standards adoptés par le prestataire informatique</span></th>
+                <th class="b1" scope="col" title="Mettre en place et vérifier les niveaux d&#039;habilitation associés à un service"><span>Mettre en place et vérifier les niveaux d&#039;habilitation associés à un service</span></th>
+                <th class="b1" scope="col" title="Vérifier les conditions de la continuité d&#039;un service informatique"><span>Vérifier les conditions de la continuité d&#039;un service informatique</span></th>
+                <th class="b1" scope="col" title="Gérer des sauvegardes"><span>Gérer des sauvegardes</span></th>
+                <th class="b2" scope="col" title="Collecter, suivre et orienter des demandes"><span>Collecter, suivre et orienter des demandes</span></th>
+                <th class="b2" scope="col" title="Traiter des demandes concernant les services réseau et système, applicatifs"><span>Traiter des demandes concernant les services réseau et système, applicatifs</span></th>
+                <th class="b2" scope="col" title="Traiter des demandes concernant les applications"><span>Traiter des demandes concernant les applications</span></th>
+                <th class="b3" scope="col" title="Participer à la valorisation de l&#039;image de l&#039;organisation sur les médias numériques en tenant compte du cadre juridique et des enjeux économiques"><span>Participer à la valorisation de l&#039;image de l&#039;organisation sur les médias numériques en tenant compte du cadre juridique et des enjeux économiques</span></th>
+                <th class="b3" scope="col" title="Référencer les services en ligne de l&#039;organisation et mesurer leur visibilité"><span>Référencer les services en ligne de l&#039;organisation et mesurer leur visibilité</span></th>
+                <th class="b3" scope="col" title="Participer à l&#039;évolution d&#039;un site Web exploitant les données de l&#039;organisation"><span>Participer à l&#039;évolution d&#039;un site Web exploitant les données de l&#039;organisation</span></th>
+                <th class="b4" scope="col" title="Analyser les objectifs et les modalités d&#039;organisation d&#039;un projet"><span>Analyser les objectifs et les modalités d&#039;organisation d&#039;un projet</span></th>
+                <th class="b4" scope="col" title="Planifier les activités"><span>Planifier les activités</span></th>
+                <th class="b4" scope="col" title="Évaluer les indicateurs de suivi d&#039;un projet et analyser les écarts"><span>Évaluer les indicateurs de suivi d&#039;un projet et analyser les écarts</span></th>
+                <th class="b5" scope="col" title="Réaliser les tests d&#039;intégration et d&#039;acceptation d&#039;un service"><span>Réaliser les tests d&#039;intégration et d&#039;acceptation d&#039;un service</span></th>
+                <th class="b5" scope="col" title="Déployer un service"><span>Déployer un service</span></th>
+                <th class="b5" scope="col" title="Accompagner les utilisateurs dans la mise en place d&#039;un service"><span>Accompagner les utilisateurs dans la mise en place d&#039;un service</span></th>
+                <th class="b6" scope="col" title="Mettre en place son environnement d&#039;apprentissage personnel"><span>Mettre en place son environnement d&#039;apprentissage personnel</span></th>
+                <th class="b6" scope="col" title="Mettre en œuvre des outils et stratégies de veille informationnelle"><span>Mettre en œuvre des outils et stratégies de veille informationnelle</span></th>
+                <th class="b6" scope="col" title="Gérer son identité professionnelle"><span>Gérer son identité professionnelle</span></th>
+                <th class="b6" scope="col" title="Développer son projet professionnel"><span>Développer son projet professionnel</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="synthese-section"><th colspan="23" scope="rowgroup"><span>Réalisations en cours de formation</span></th></tr>
+              <tr>
+                <th scope="row"><a href="projets/quizz-battle/">Projet QuizzBattle</a><small>C#, MySQL, UML</small></th>
+                <td class="synthese-date">03/26 – 05/26</td>
+                <td></td><td class="ok b1" title="Exploiter des référentiels, normes et standards adoptés par le prestataire informatique"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td></td><td></td><td></td><td></td><td></td><td class="ok b2" title="Traiter des demandes concernant les applications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td></td><td></td><td></td><td class="ok b4" title="Analyser les objectifs et les modalités d&#039;organisation d&#039;un projet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td class="ok b4" title="Planifier les activités"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td></td><td class="ok b5" title="Réaliser les tests d&#039;intégration et d&#039;acceptation d&#039;un service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td></td><td></td><td class="ok b6" title="Mettre en place son environnement d&#039;apprentissage personnel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td></td><td></td><td></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="projets/agence/">Site Agence voyage</a><small>HTML, CSS, MySQL</small></th>
+                <td class="synthese-date">03/26 – 05/27</td>
+                <td></td><td class="ok b1" title="Exploiter des référentiels, normes et standards adoptés par le prestataire informatique"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td class="ok b1" title="Mettre en place et vérifier les niveaux d&#039;habilitation associés à un service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td></td><td></td><td></td><td></td><td class="ok b2" title="Traiter des demandes concernant les applications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td></td><td class="ok b3" title="Référencer les services en ligne de l&#039;organisation et mesurer leur visibilité"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td class="ok b3" title="Participer à l&#039;évolution d&#039;un site Web exploitant les données de l&#039;organisation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td class="ok b4" title="Analyser les objectifs et les modalités d&#039;organisation d&#039;un projet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td></td><td></td><td class="ok b5" title="Réaliser les tests d&#039;intégration et d&#039;acceptation d&#039;un service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td class="ok b5" title="Déployer un service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td></td><td class="ok b6" title="Mettre en place son environnement d&#039;apprentissage personnel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td></td><td></td><td></td>
+              </tr>
+              <tr>
+                <th scope="row">CI/CD</th>
+                <td class="synthese-date">mars 26</td>
+                <td></td><td class="ok b1" title="Exploiter des référentiels, normes et standards adoptés par le prestataire informatique"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td></td><td class="ok b1" title="Vérifier les conditions de la continuité d&#039;un service informatique"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ok b5" title="Réaliser les tests d&#039;intégration et d&#039;acceptation d&#039;un service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td class="ok b5" title="Déployer un service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td></td><td class="ok b6" title="Mettre en place son environnement d&#039;apprentissage personnel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td class="ok b6" title="Mettre en œuvre des outils et stratégies de veille informationnelle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td></td><td></td>
+              </tr>
+              <tr>
+                <th scope="row">Site MarioPHP<small>PHP, HTML, CSS, MySQL</small></th>
+                <td class="synthese-date">sept. 26</td>
+                <td></td><td class="ok b1" title="Exploiter des référentiels, normes et standards adoptés par le prestataire informatique"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td></td><td></td><td></td><td></td><td></td><td class="ok b2" title="Traiter des demandes concernant les applications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td></td><td></td><td class="ok b3" title="Participer à l&#039;évolution d&#039;un site Web exploitant les données de l&#039;organisation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td></td><td></td><td></td><td class="ok b5" title="Réaliser les tests d&#039;intégration et d&#039;acceptation d&#039;un service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td class="ok b5" title="Déployer un service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td></td><td class="ok b6" title="Mettre en place son environnement d&#039;apprentissage personnel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td></td><td></td><td></td>
+              </tr>
+              <tr>
+                <th scope="row">Installation &amp; procédure TrueNAS</th>
+                <td class="synthese-date">avr. 26</td>
+                <td class="ok b1" title="Recenser et identifier les ressources numériques"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td></td><td></td><td class="ok b1" title="Vérifier les conditions de la continuité d&#039;un service informatique"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td class="ok b1" title="Gérer des sauvegardes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ok b5" title="Déployer un service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td class="ok b5" title="Accompagner les utilisateurs dans la mise en place d&#039;un service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td class="ok b6" title="Mettre en place son environnement d&#039;apprentissage personnel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td></td><td></td><td></td>
+              </tr>
+              <tr>
+                <th scope="row">Cyber4All<small>CodeIgniter, GitHub, PHP, HTML, CSS, DataGrip</small></th>
+                <td class="synthese-date">10/26 – 12/26</td>
+                <td></td><td class="ok b1" title="Exploiter des référentiels, normes et standards adoptés par le prestataire informatique"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td></td><td></td><td></td><td></td><td></td><td class="ok b2" title="Traiter des demandes concernant les applications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td></td><td></td><td class="ok b3" title="Participer à l&#039;évolution d&#039;un site Web exploitant les données de l&#039;organisation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td class="ok b4" title="Analyser les objectifs et les modalités d&#039;organisation d&#039;un projet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td class="ok b4" title="Planifier les activités"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td class="ok b4" title="Évaluer les indicateurs de suivi d&#039;un projet et analyser les écarts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td class="ok b5" title="Réaliser les tests d&#039;intégration et d&#039;acceptation d&#039;un service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td class="ok b5" title="Déployer un service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td></td><td class="ok b6" title="Mettre en place son environnement d&#039;apprentissage personnel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td class="ok b6" title="Mettre en œuvre des outils et stratégies de veille informationnelle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td></td><td></td>
+              </tr>
+              <tr>
+                <th scope="row">Gestion de projet<small>GANTT, PERT</small></th>
+                <td class="synthese-date">10/26 – 11/26</td>
+                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ok b4" title="Analyser les objectifs et les modalités d&#039;organisation d&#039;un projet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td class="ok b4" title="Planifier les activités"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td class="ok b4" title="Évaluer les indicateurs de suivi d&#039;un projet et analyser les écarts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+              </tr>
+              <tr>
+                <th scope="row">Développement de l&#039;identité professionnelle sur LinkedIn</th>
+                <td class="synthese-date">oct. 25</td>
+                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ok b6" title="Gérer son identité professionnelle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td class="ok b6" title="Développer son projet professionnel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td>
+              </tr>
+              <tr>
+                <th scope="row">TP GLPI<small>Docker</small></th>
+                <td class="synthese-date">nov. 26</td>
+                <td class="ok b1" title="Recenser et identifier les ressources numériques"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td class="ok b1" title="Exploiter des référentiels, normes et standards adoptés par le prestataire informatique"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td class="ok b1" title="Mettre en place et vérifier les niveaux d&#039;habilitation associés à un service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td></td><td></td><td class="ok b2" title="Collecter, suivre et orienter des demandes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td class="ok b2" title="Traiter des demandes concernant les services réseau et système, applicatifs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ok b5" title="Déployer un service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td class="ok b5" title="Accompagner les utilisateurs dans la mise en place d&#039;un service"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Validée</span></td><td></td><td></td><td></td><td></td>
+              </tr>
+              <tr class="synthese-section"><th colspan="23" scope="rowgroup"><span>Réalisations en milieu professionnel en première année</span></th></tr>
+              <tr class="synthese-vide"><th scope="row">À venir</th><td class="synthese-date"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr class="synthese-vide"><th scope="row"></th><td class="synthese-date"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr class="synthese-section"><th colspan="23" scope="rowgroup"><span>Réalisations en milieu professionnel en seconde année</span></th></tr>
+              <tr class="synthese-vide"><th scope="row">À venir</th><td class="synthese-date"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr class="synthese-vide"><th scope="row"></th><td class="synthese-date"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
         </div>
+
+        <!-- Légende : un bloc de compétences = une couleur -->
+        <ul class="synthese-legende">
+          <li class="b1"><span class="puce"></span>Bloc 1 · Gérer le patrimoine informatique</li>
+          <li class="b2"><span class="puce"></span>Bloc 2 · Répondre aux incidents et aux demandes d&#039;assistance et d&#039;évolution</li>
+          <li class="b3"><span class="puce"></span>Bloc 3 · Développer la présence en ligne de l&#039;organisation</li>
+          <li class="b4"><span class="puce"></span>Bloc 4 · Travailler en mode projet</li>
+          <li class="b5"><span class="puce"></span>Bloc 5 · Mettre à disposition des utilisateurs un service informatique</li>
+          <li class="b6"><span class="puce"></span>Bloc 6 · Organiser son développement professionnel</li>
+        </ul>
       </div>
     </section>
 
