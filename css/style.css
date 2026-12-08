@@ -160,6 +160,23 @@ ul { list-style: none; }
   right: -10%;
   border-radius: 50%;
   background: var(--accent);
+  /* suit la souris (variables posées par js/main.js) */
+  translate: var(--bx, 0px) var(--by, 0px);
+  transition: translate 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* Petite bulle compagne, qui flotte à côté de la grande */
+.hero-content::before {
+  content: "";
+  position: absolute;
+  width: clamp(46px, 6vw, 84px);
+  aspect-ratio: 1;
+  top: clamp(260px, 40vw, 520px);
+  right: clamp(36px, 7vw, 120px);
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.9;
+  translate: calc(var(--bx, 0px) * -1.6) calc(var(--by, 0px) * -1.6);
+  transition: translate 1s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .hero-content > * { position: relative; z-index: 1; }
 
@@ -560,6 +577,7 @@ h4 { font-size: 1.05rem; font-weight: 700; margin: 1.6rem 0 0.6rem; }
 
   .hero-content { min-height: 70vh; border-radius: 26px; }
   .hero-content::after { width: 170px; top: -70px; right: -60px; }  /* disque plus petit pour ne pas passer sous le nom */
+  .hero-content::before { display: none; }  /* pas de petite bulle : elle passerait sous le texte */
 
   .about,
   .veille { grid-template-columns: 1fr; gap: 2.5rem; }
@@ -633,7 +651,14 @@ h4 { font-size: 1.05rem; font-weight: 700; margin: 1.6rem 0 0.6rem; }
 }
 
 /* Contenu de l'accueil qui monte après le rideau */
-.hero-content::after { animation: disque 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 1.35s both; }
+.hero-content::after {
+  animation: disque 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 1.35s both,
+             bulle 9s ease-in-out 2.05s infinite;
+}
+.hero-content::before {
+  animation: disque 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 1.7s both,
+             petite-bulle 6s ease-in-out 2.3s infinite;
+}
 .hero-content > * { animation: monter 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .hero-hello   { animation-delay: 1.4s !important; }
 .hero h1      { animation-delay: 1.47s !important; }
@@ -648,11 +673,24 @@ h4 { font-size: 1.05rem; font-weight: 700; margin: 1.6rem 0 0.6rem; }
   from { transform: scale(0); }
   to   { transform: none; }
 }
+/* La grande bulle respire et se déforme doucement, comme une goutte */
+@keyframes bulle {
+  0%, 100% { transform: none; border-radius: 50%; }
+  25%      { transform: translate(-14px, 18px) scale(1.04); border-radius: 46% 54% 52% 48% / 55% 45% 55% 45%; }
+  50%      { transform: translate(10px, 30px) scale(0.97); border-radius: 54% 46% 44% 56% / 48% 56% 44% 52%; }
+  75%      { transform: translate(18px, 8px) scale(1.02); border-radius: 48% 52% 56% 44% / 52% 48% 52% 48%; }
+}
+/* La petite bulle monte et descend */
+@keyframes petite-bulle {
+  0%, 100% { transform: none; }
+  50%      { transform: translate(-12px, -26px) scale(1.12); }
+}
 
-/* Déjà vue pendant cette visite (classe posée dans le <head>) : pas d'animation */
+/* Déjà vue pendant cette visite (classe posée dans le <head>) : pas d'entrée, les bulles flottent quand même */
 .deja-vu .intro { display: none; }
-.deja-vu .hero-content::after,
 .deja-vu .hero-content > * { animation: none; }
+.deja-vu .hero-content::after { animation: bulle 9s ease-in-out infinite; }
+.deja-vu .hero-content::before { animation: petite-bulle 6s ease-in-out infinite; }
 
 /* Respecte le réglage "réduire les animations" */
 @media (prefers-reduced-motion: reduce) {
@@ -660,5 +698,97 @@ h4 { font-size: 1.05rem; font-weight: 700; margin: 1.6rem 0 0.6rem; }
   * { transition: none !important; }
   .intro { display: none; }
   .hero-content::after,
+  .hero-content::before,
   .hero-content > * { animation: none !important; }
+}
+
+/* ---------- Agrandir les images (icône + visionneuse, voir js/main.js) ---------- */
+.zoom-cadre { position: relative; }
+.zoom-cadre:has(> .project-cover) { margin: 1rem 0 1.5rem; }
+.zoom-cadre > .project-cover { margin: 0; }
+.zoom-cadre > img { cursor: zoom-in; }
+/* Sur les cartes : l'image passe au-dessus du lien de la carte pour que l'icône soit cliquable,
+   mais laisse passer les clics (un clic sur l'image ouvre toujours la fiche) */
+.project-card .project-img { z-index: 1; pointer-events: none; }
+.project-card .project-img .zoom-btn { pointer-events: auto; }
+
+.zoom-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;                 /* au-dessus du lien qui rend la carte cliquable */
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(253, 251, 246, 0.92);
+  color: var(--encre);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  opacity: 0.85;
+  transition: transform 0.2s, background 0.2s, color 0.2s, opacity 0.2s;
+}
+.zoom-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.project-img:hover .zoom-btn,
+.zoom-cadre:hover .zoom-btn,
+.zoom-btn:focus-visible { opacity: 1; }
+.zoom-btn:hover { background: var(--accent); color: #fff; transform: scale(1.1); }
+
+.visionneuse {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+}
+.visionneuse[open] { display: grid; grid-template-columns: auto 1fr auto; align-items: center; }
+.visionneuse::backdrop { background: rgba(10, 12, 20, 0.88); backdrop-filter: blur(4px); }
+.visionneuse figure {
+  margin: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  padding: 4rem 1rem 2rem;
+  min-width: 0;
+}
+.visionneuse img {
+  max-width: 100%;
+  max-height: calc(100vh - 9rem);
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+.visionneuse img.apparait { animation: zoom-entree 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes zoom-entree { from { opacity: 0; transform: scale(0.92); } }
+.visionneuse figcaption { font-weight: 500; opacity: 0.85; text-align: center; }
+.visionneuse-fermer,
+.visionneuse-nav {
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background 0.2s;
+}
+.visionneuse-fermer:hover,
+.visionneuse-nav:hover { background: var(--accent); }
+.visionneuse-fermer { position: absolute; top: 1rem; right: 1rem; width: 46px; height: 46px; font-size: 1.9rem; line-height: 1; }
+.visionneuse-nav { width: 52px; height: 52px; margin: 0 1rem; font-size: 2.2rem; line-height: 1; padding-bottom: 4px; }
+.visionneuse-nav[hidden] { visibility: hidden; display: grid; }
+html.sans-defilement { overflow: hidden; }
+
+@media (max-width: 640px) {
+  .visionneuse-nav { width: 40px; height: 40px; margin: 0 0.3rem; font-size: 1.8rem; }
+  .zoom-btn { opacity: 1; }
 }
