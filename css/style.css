@@ -437,6 +437,7 @@ h4 { font-size: 1.05rem; font-weight: 700; margin: 1.6rem 0 0.6rem; }
 /* Tableau de synthèse : même forme que le fichier Excel (blocs en haut, compétences
    en colonnes, une ligne par réalisation), une couleur par bloc */
 .synthese-scroll {
+  position: relative;                 /* garde les textes masqués dans le cadre */
   --b1: #e8a400; --b1-fond: #fff4d6;   /* patrimoine */
   --b2: #3f9a4b; --b2-fond: #e3f3e5;   /* incidents et demandes */
   --b3: #3d7fd9; --b3-fond: #e2edfb;   /* présence en ligne */
