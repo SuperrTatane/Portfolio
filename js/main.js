@@ -214,3 +214,19 @@ if (panneauAccueil && window.matchMedia("(hover: hover) and (prefers-reduced-mot
     panneauAccueil.style.setProperty("--by", "0px");
   });
 }
+
+/* ---------- Aperçu du CV ---------- */
+(() => {
+  const modale = document.querySelector(".cv-modale");
+  const bouton = document.querySelector("[data-cv]");
+  if (!modale || !bouton || typeof modale.showModal !== "function") return;
+
+  bouton.addEventListener("click", (e) => {
+    e.preventDefault();
+    modale.showModal();
+    document.documentElement.classList.add("sans-defilement");
+  });
+  modale.addEventListener("close", () => document.documentElement.classList.remove("sans-defilement"));
+  modale.querySelector(".cv-fermer").addEventListener("click", () => modale.close());
+  modale.addEventListener("click", (e) => { if (e.target === modale) modale.close(); });
+})();

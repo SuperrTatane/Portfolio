@@ -59,8 +59,8 @@
         </p>
         <div class="hero-buttons">
           <a href="#realisations" class="btn btn-primary">Voir mes réalisations</a>
-          <!-- Mets ton CV dans le dossier "assets" sous le nom cv.pdf -->
-          <a href="assets/cv.pdf" class="btn btn-outline" target="_blank">Télécharger mon CV</a>
+          <!-- CV : assets/cv.pdf (aperçu : assets/cv-apercu.jpg) -->
+          <a href="assets/cv.pdf" class="btn btn-outline" data-cv>Voir mon CV</a>
         </div>
       </div>
     </section>
@@ -410,6 +410,21 @@
   <footer class="footer">
     <p>© <span id="annee"></span> Ethan Maudet · BTS SIO SLAM</p>
   </footer>
+
+  <!-- ===== Aperçu du CV ===== -->
+  <dialog class="cv-modale" aria-label="Aperçu de mon CV">
+    <div class="cv-barre">
+      <span class="cv-titre">CV – Ethan Maudet</span>
+      <div class="cv-actions">
+        <a href="assets/cv.pdf" class="btn btn-primary" download="CV_Ethan_Maudet.pdf">Télécharger</a>
+        <a href="assets/cv.pdf" class="btn cv-btn-clair" target="_blank" rel="noopener">Ouvrir le PDF</a>
+        <button class="cv-fermer" aria-label="Fermer">&times;</button>
+      </div>
+    </div>
+    <div class="cv-page">
+      <img src="assets/cv-apercu.jpg" alt="Aperçu du CV d'Ethan Maudet" loading="lazy" width="1240" height="1754">
+    </div>
+  </dialog>
 
   <script src="js/main.js"></script>
 </body>
