@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stage Phyteurop, application de gestion des incidents | Ethan Maudet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <nav class="nav container">
+      <a href="../../" class="nav-logo">E<span>M</span></a>
+      <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="../../#apropos">À propos</a></li>
+        <li><a href="../../#competences">Compétences</a></li>
+        <li><a href="../../#realisations">Réalisations</a></li>
+        <li><a href="../../#synthese">Synthèse</a></li>
+        <li><a href="../../#veille">Veille</a></li>
+        <li><a href="../../#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="project-page container">
+    <a href="../../#realisations" class="back-link">Retour aux réalisations</a>
+
+    <span class="project-badge badge-stage">En stage</span>
+    <h1>Application de gestion des incidents</h1>
+    <p>Une application mobile Power Apps qui permet aux contremaîtres de déclarer, suivre et traiter les incidents sur les chaînes de production, avec des notifications et un archivage automatiques.</p>
+
+    <div class="project-meta">
+      <div><strong>Cadre</strong>Stage de 1re année</div>
+      <div><strong>Entreprise</strong>Phyteurop, service optimisation de processus</div>
+      <div><strong>Période</strong>19 mai au 26 juin 2026 (6 semaines)</div>
+      <div><strong>Utilisateurs</strong>Les contremaîtres de production</div>
+    </div>
+
+    <img class="project-cover" src="../../assets/projets/phyteurop/couverture.svg" alt="Illustration de l'application : liste des incidents avec leur criticité, notification Teams, archivage et scan de code-barres">
+
+    <section>
+      <h2>Contexte et besoin</h2>
+      <div>
+        <p>Phyteurop conçoit, fabrique et distribue des solutions pour la protection des cultures agricoles. J'ai été intégré au service optimisation de processus, qui améliore les méthodes de travail et les outils de l'entreprise.</p>
+        <p>Les incidents sur les chaînes de production devaient être mieux suivis. Ma mission : développer une application qui permet aux contremaîtres de les déclarer sur le terrain, de les consulter et de les gérer, pour faciliter leur suivi, leur analyse et leur traitement.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Ce que j'ai réalisé</h2>
+      <ul class="list">
+        <li>L'analyse du besoin : une journée d'observation avec deux contremaîtres, puis la conception de la base de données à partir de mes notes.</li>
+        <li>La déclaration d'un incident : chaîne, type, criticité, commentaire, photo prise avec l'appareil, pièces jointes et contrôle des données avant l'enregistrement.</li>
+        <li>Un scanner de codes-barres pour identifier la chaîne en un geste, relié à une table des chaînes dans SharePoint.</li>
+        <li>Les écrans « Observations » (liste filtrable par type et par statut) et « Détail » d'un incident.</li>
+        <li>Une partie « Actions » pour suivre les interventions et actions correctives liées à chaque incident.</li>
+        <li>Un écran « Profil », des écrans administrateur (gestion des utilisateurs et des chaînes) et des statistiques globales.</li>
+        <li>Les flux Power Automate : conversion et stockage des fichiers, carte d'incident envoyée dans Teams, bouton d'alerte intrusion et archivage automatique des anciennes données.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Points techniques</h2>
+      <ul class="list">
+        <li>Des listes SharePoint servent de base de données (incidents, actions, chaînes, utilisateurs), après comparaison avec Dataverse.</li>
+        <li>Trois niveaux de droits : administrateur, contremaître et utilisateur. Les droits d'accès ont été discutés avec la DSI.</li>
+        <li>L'archivage automatique déplace les anciennes données pour ne pas surcharger la base principale, avec un export en HTML plus simple à consulter que le PDF.</li>
+        <li>Les flux ont été réorganisés en fin de stage pour être plus lisibles et plus faciles à maintenir.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Déroulement</h2>
+      <ul class="list">
+        <li><strong>Semaine 1 :</strong> découverte de l'entreprise et de Power Platform, observation du terrain, premier prototype.</li>
+        <li><strong>Semaine 2 :</strong> déclaration des incidents, validation des données, tables SharePoint et premiers flux.</li>
+        <li><strong>Semaine 3 :</strong> écrans Observations et Détail, notifications Teams, scanner de codes-barres.</li>
+        <li><strong>Semaine 4 :</strong> présentation à la DSI, partie Actions, écran Profil, alerte intrusion.</li>
+        <li><strong>Semaine 5 :</strong> écrans administrateur et statistiques, phase de tests, présentation aux contremaîtres, déclaration à la DSI et archivage automatique.</li>
+        <li><strong>Semaine 6 :</strong> corrections, présentation finale, nettoyage du projet et échanges avec la DSI pour la mise en production.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Technologies utilisées</h2>
+      <ul class="tags"><li>Power Apps</li><li>Power Automate</li><li>SharePoint</li><li>Microsoft Teams</li></ul>
+    </section>
+
+    <section>
+      <h2>Compétences mobilisées</h2>
+      <ul class="list">
+        <li>Gérer le patrimoine informatique : normes et outils de l'entreprise, niveaux d'habilitation</li>
+        <li>Répondre aux incidents et aux demandes d'assistance et d'évolution</li>
+        <li>Travailler en mode projet : analyse du besoin et des objectifs</li>
+        <li>Mettre à disposition des utilisateurs un service informatique : tests, accompagnement des utilisateurs</li>
+        <li>Organiser son développement professionnel : apprentissage de Power Platform</li>
+      </ul>
+    </section>
+
+    <!-- Captures d'écran : ajoute ici des captures de l'application SANS données de l'entreprise
+         (noms, adresses mail, photos), dans assets/projets/phyteurop/, puis décommente :
+    <section>
+      <h2>Captures d'écran</h2>
+      <div class="gallery">
+        <figure><img src="../../assets/projets/phyteurop/observations.jpg" alt="Écran Observations" loading="lazy"><figcaption>Liste des incidents</figcaption></figure>
+      </div>
+    </section>
+    -->
+
+    <section>
+      <h2>Bilan</h2>
+      <div>
+        <p>Ce stage m'a permis de développer une application complète avec Power Apps et d'automatiser des tâches avec Power Automate, en partant des besoins réels des utilisateurs et des contraintes techniques.</p>
+        <p>J'ai aussi découvert le déroulement d'un projet en entreprise : les échanges avec la DSI, les présentations et les étapes de validation avant une mise en production.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="annee"></span> Ethan Maudet · BTS SIO SLAM</p>
+  </footer>
+
+  <script src="../../js/main.js"></script>
+</body>
+</html>

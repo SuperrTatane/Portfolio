@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Illustration : application mobile de suivi des incidents sur les chaînes de production">
+  <!-- Fond -->
+  <rect width="1600" height="1000" fill="#eef4ef"/>
+  <circle cx="1320" cy="160" r="260" fill="#2448e8"/>
+  <circle cx="230" cy="860" r="150" fill="#d8eadb"/>
+  <g fill="#1a1a1a" opacity="0.08">
+    <circle cx="140" cy="140" r="5"/><circle cx="190" cy="140" r="5"/><circle cx="240" cy="140" r="5"/>
+    <circle cx="140" cy="190" r="5"/><circle cx="190" cy="190" r="5"/><circle cx="240" cy="190" r="5"/>
+    <circle cx="140" cy="240" r="5"/><circle cx="190" cy="240" r="5"/><circle cx="240" cy="240" r="5"/>
+  </g>
+
+  <!-- Téléphone -->
+  <g transform="translate(560 70)">
+    <rect x="-14" y="-14" width="508" height="888" rx="64" fill="#1a1a1a"/>
+    <rect width="480" height="860" rx="52" fill="#f7f7f5"/>
+    <!-- En-tête vert -->
+    <path d="M0 52 A52 52 0 0 1 52 0 H428 A52 52 0 0 1 480 52 V150 H0 Z" fill="#2e9e4f"/>
+    <text x="240" y="92" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#fff">Incidents</text>
+    <text x="240" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#e3f3e5">Toutes les chaînes</text>
+    <!-- Filtres -->
+    <g font-family="Arial, sans-serif" font-size="18" font-weight="700">
+      <rect x="28" y="174" width="96" height="38" rx="19" fill="#2e9e4f"/><text x="76" y="199" text-anchor="middle" fill="#fff">Tous</text>
+      <rect x="136" y="174" width="140" height="38" rx="19" fill="#e4e1d8"/><text x="206" y="199" text-anchor="middle" fill="#5c5a55">Production</text>
+      <rect x="288" y="174" width="110" height="38" rx="19" fill="#e4e1d8"/><text x="343" y="199" text-anchor="middle" fill="#5c5a55">Qualité</text>
+    </g>
+    <!-- Cartes d'incident -->
+    <g font-family="Arial, sans-serif">
+      <g transform="translate(28 238)">
+        <rect width="424" height="128" rx="20" fill="#fff" stroke="#e4e1d8" stroke-width="2"/>
+        <rect x="0" y="0" width="10" height="128" rx="5" fill="#d93b3b"/>
+        <text x="32" y="46" font-size="24" font-weight="700" fill="#1a1a1a">Incident #12</text>
+        <text x="32" y="80" font-size="19" fill="#5c5a55">Chaîne 4 · Production</text>
+        <rect x="270" y="20" width="132" height="34" rx="17" fill="#fde2e2"/><text x="336" y="43" text-anchor="middle" font-size="17" font-weight="700" fill="#c02b2b">Bloquant</text>
+        <rect x="270" y="66" width="132" height="34" rx="17" fill="#e2edfb"/><text x="336" y="89" text-anchor="middle" font-size="17" font-weight="700" fill="#2d6bc4">Signalé</text>
+      </g>
+      <g transform="translate(28 384)">
+        <rect width="424" height="128" rx="20" fill="#fff" stroke="#e4e1d8" stroke-width="2"/>
+        <rect x="0" y="0" width="10" height="128" rx="5" fill="#e8a400"/>
+        <text x="32" y="46" font-size="24" font-weight="700" fill="#1a1a1a">Incident #11</text>
+        <text x="32" y="80" font-size="19" fill="#5c5a55">Chaîne 7 · Qualité</text>
+        <rect x="270" y="20" width="132" height="34" rx="17" fill="#fff4d6"/><text x="336" y="43" text-anchor="middle" font-size="17" font-weight="700" fill="#a87600">Majeur</text>
+        <rect x="270" y="66" width="132" height="34" rx="17" fill="#fde8dd"/><text x="336" y="89" text-anchor="middle" font-size="17" font-weight="700" fill="#c25a26">En cours</text>
+      </g>
+      <g transform="translate(28 530)">
+        <rect width="424" height="128" rx="20" fill="#fff" stroke="#e4e1d8" stroke-width="2"/>
+        <rect x="0" y="0" width="10" height="128" rx="5" fill="#2e9e4f"/>
+        <text x="32" y="46" font-size="24" font-weight="700" fill="#1a1a1a">Incident #10</text>
+        <text x="32" y="80" font-size="19" fill="#5c5a55">Chaîne 2 · Maintenance</text>
+        <rect x="270" y="20" width="132" height="34" rx="17" fill="#e3f3e5"/><text x="336" y="43" text-anchor="middle" font-size="17" font-weight="700" fill="#2b7a3b">Mineur</text>
+        <rect x="270" y="66" width="132" height="34" rx="17" fill="#ebe9e3"/><text x="336" y="89" text-anchor="middle" font-size="17" font-weight="700" fill="#5c5a55">Clos</text>
+      </g>
+    </g>
+    <!-- Barre de navigation -->
+    <path d="M0 760 H480 V808 A52 52 0 0 1 428 860 H52 A52 52 0 0 1 0 808 Z" fill="#3a3a3a"/>
+    <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M68 812 l22 -20 l22 20 v20 h-44 z"/>
+      <rect x="182" y="790" width="16" height="28" rx="8"/><path d="M176 812 a14 14 0 0 0 28 0 M190 826 v10"/>
+      <path d="M272 796 h36 M272 812 h36 M272 828 h36"/>
+      <circle cx="390" cy="804" r="11"/><path d="M370 834 a20 16 0 0 1 40 0"/>
+    </g>
+  </g>
+
+  <!-- Bulles d'automatisation (Power Automate) -->
+  <g font-family="Arial, sans-serif">
+    <g transform="translate(1110 420)">
+      <rect width="380" height="120" rx="24" fill="#fff" stroke="#e4e1d8" stroke-width="2"/>
+      <circle cx="62" cy="60" r="32" fill="#2448e8"/>
+      <path d="M48 60 l10 10 l20 -22" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="112" y="54" font-size="26" font-weight="700" fill="#1a1a1a">Notification</text>
+      <text x="112" y="88" font-size="20" fill="#5c5a55">envoyée dans Teams</text>
+    </g>
+    <g transform="translate(1110 580)">
+      <rect width="380" height="120" rx="24" fill="#fff" stroke="#e4e1d8" stroke-width="2"/>
+      <circle cx="62" cy="60" r="32" fill="#2e9e4f"/>
+      <path d="M44 50 h36 v26 h-36 z M44 50 l18 -10 l18 10" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+      <text x="112" y="54" font-size="26" font-weight="700" fill="#1a1a1a">Archivage</text>
+      <text x="112" y="88" font-size="20" fill="#5c5a55">automatique des données</text>
+    </g>
+    <g transform="translate(110 420)">
+      <rect width="380" height="120" rx="24" fill="#fff" stroke="#e4e1d8" stroke-width="2"/>
+      <circle cx="62" cy="60" r="32" fill="#e8a400"/>
+      <g fill="#fff"><rect x="44" y="44" width="5" height="32"/><rect x="53" y="44" width="3" height="32"/><rect x="60" y="44" width="6" height="32"/><rect x="70" y="44" width="3" height="32"/><rect x="77" y="44" width="4" height="32"/></g>
+      <text x="112" y="54" font-size="26" font-weight="700" fill="#1a1a1a">Scan</text>
+      <text x="112" y="88" font-size="20" fill="#5c5a55">du code-barres de la chaîne</text>
+    </g>
+  </g>
+</svg>
